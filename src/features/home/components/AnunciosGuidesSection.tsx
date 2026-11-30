@@ -103,7 +103,7 @@ export function AnunciosGuidesSection() {
                   <a
                     href={whatsappUrl(
                       p.whatsapp,
-                      `Hola ${p.name}, te contacto desde Comunidadescort.`,
+                      `Hola ${p.name}, vi tu número de contacto desde Comunidadescort.cl`,
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
