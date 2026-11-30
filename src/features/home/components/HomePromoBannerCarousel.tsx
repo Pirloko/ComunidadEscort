@@ -27,13 +27,9 @@ function InstagramIcon({ className }: { className?: string }) {
 function BannerSlide({
   banner,
   priority,
-  contactsOpen,
-  onToggleContacts,
 }: {
   banner: HomeBanner
   priority: boolean
-  contactsOpen: boolean
-  onToggleContacts: () => void
 }) {
   const image = (
     <img
@@ -49,23 +45,8 @@ function BannerSlide({
     />
   )
 
-  if (hasContactButtons(banner)) {
-    return (
-      <button
-        type="button"
-        onClick={onToggleContacts}
-        className="block h-full w-full"
-        aria-expanded={contactsOpen}
-        aria-label={
-          contactsOpen
-            ? `Cerrar contactos de ${banner.title}`
-            : `Ver contactos de ${banner.title}`
-        }
-      >
-        {image}
-      </button>
-    )
-  }
+  // Con Instagram/WhatsApp los botones van debajo; la imagen no necesita toggle.
+  if (hasContactButtons(banner)) return image
 
   if (banner.link_url) {
     return (
@@ -124,7 +105,6 @@ function BannerContactBar({ banner }: { banner: HomeBanner }) {
 export function HomePromoBannerCarousel() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [contactsOpen, setContactsOpen] = useState(false)
 
   const { data: banners = [], isLoading } = useQuery({
     queryKey: ['home-banners'],
@@ -139,7 +119,6 @@ export function HomePromoBannerCarousel() {
   const goTo = useCallback(
     (index: number) => {
       if (count === 0) return
-      setContactsOpen(false)
       setActive(((index % count) + count) % count)
     },
     [count],
@@ -148,10 +127,10 @@ export function HomePromoBannerCarousel() {
   const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo])
 
   useEffect(() => {
-    if (count <= 1 || paused || contactsOpen) return
+    if (count <= 1 || paused) return
     const id = window.setInterval(goNext, AUTO_MS)
     return () => window.clearInterval(id)
-  }, [count, paused, contactsOpen, goNext])
+  }, [count, paused, goNext])
 
   if (!isLoading && count === 0) {
     return (
@@ -180,9 +159,7 @@ export function HomePromoBannerCarousel() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => {
-        if (!contactsOpen) setPaused(false)
-      }}
+      onTouchEnd={() => setPaused(false)}
     >
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.9)]">
         {isLoading ? (
@@ -202,17 +179,12 @@ export function HomePromoBannerCarousel() {
                     key={current.id}
                     className="home-promo-slide-enter absolute inset-0"
                   >
-                    <BannerSlide
-                      banner={current}
-                      priority={activeIndex === 0}
-                      contactsOpen={contactsOpen}
-                      onToggleContacts={() => setContactsOpen((open) => !open)}
-                    />
+                    <BannerSlide banner={current} priority={activeIndex === 0} />
                   </div>
                 )}
               </div>
 
-              {count > 1 && !contactsOpen && (
+              {count > 1 && (
                 <div
                   className="carousel-dots carousel-dots--light absolute inset-x-0 bottom-0 z-[3]"
                   role="tablist"
@@ -235,9 +207,7 @@ export function HomePromoBannerCarousel() {
               )}
             </div>
 
-            {current && contactsOpen && hasContactButtons(current) && (
-              <BannerContactBar banner={current} />
-            )}
+            {current && hasContactButtons(current) && <BannerContactBar banner={current} />}
           </>
         )}
       </div>

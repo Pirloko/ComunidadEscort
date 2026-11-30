@@ -196,7 +196,7 @@ export function BannerForm({ banner, onClose }: BannerFormProps) {
           inputMode="tel"
         />
         <p className="text-xs text-muted-foreground">
-          Si hay Instagram o WhatsApp, al pulsar el banner se despliegan esos botones.
+          Si hay Instagram o WhatsApp, esos botones se muestran debajo del banner.
         </p>
         {errors.whatsapp_phone && (
           <p className="text-sm text-destructive">{errors.whatsapp_phone.message}</p>
