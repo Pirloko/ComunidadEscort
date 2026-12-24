@@ -22,7 +22,7 @@ export function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <AdminStatsCards
+      <h2 className="section-title">Comunidad</h2><AdminStatsCards
         stats={
           stats ?? {
             totalUsers: 0,

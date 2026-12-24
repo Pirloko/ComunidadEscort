@@ -1,4 +1,12 @@
-import { Home, MessageSquare, ShieldAlert, MessageCircle, User, Shield, Settings2 } from 'lucide-react'
+import {
+  Home,
+  MessageSquare,
+  ShieldAlert,
+  MessageCircle,
+  User,
+  Shield,
+  Settings2,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -66,11 +74,13 @@ export function MobileNav() {
         const active =
           location.pathname === href ||
           location.pathname.startsWith(to + '/') ||
-          (to === '/profile/edit' && location.pathname.startsWith('/profile/'))
+          (to === '/profile/edit' &&
+            (location.pathname.startsWith('/profile/') || location.pathname === '/settings'))
         return (
           <Link
             key={to}
             to={href}
+            aria-current={active ? 'page' : undefined}
             className={cn(
               'relative flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-2 text-[11px] leading-tight',
               active ? 'text-accent' : 'text-muted-foreground',
@@ -79,7 +89,7 @@ export function MobileNav() {
             <Icon className="h-5 w-5 shrink-0" />
             <span className="max-w-full truncate">{label}</span>
             {badge != null && badge > 0 && (
-              <span className="absolute right-[calc(50%-18px)] top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-[8px] font-bold text-white">
+              <span className="v3-count absolute right-[calc(50%-18px)] top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-[8px] font-bold text-white">
                 {badge > 9 ? '9+' : badge}
               </span>
             )}

@@ -242,7 +242,7 @@ export function ChatComposer({ disabled, sending, onSendText, onSendMedia }: Cha
           value={content}
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Escribe un mensaje… o usa emoji / sticker / GIF"
+          placeholder="Escribe un mensaje…"
           rows={1}
           maxLength={2000}
           className="min-h-[44px] resize-none"

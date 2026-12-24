@@ -77,7 +77,9 @@ export function HabitacionMediaGallery({
   useEffect(() => {
     const container = thumbsRef.current
     const thumb = container?.children[activeIdx] as HTMLElement | undefined
-    thumb?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    if (!container || !thumb) return
+    const offset = thumb.getBoundingClientRect().left - container.getBoundingClientRect().left
+    container.scrollBy({ left: offset + (thumb.offsetWidth - container.clientWidth) / 2, behavior: 'smooth' })
   }, [activeIdx])
 
   useEffect(() => {

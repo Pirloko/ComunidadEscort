@@ -13,7 +13,7 @@ import type { CommunityMessage, CommunityMessageKind } from '@/types/chat'
 export function ChatPage() {
   const { user } = useAuth()
   const queryClient = useQueryClient()
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const messagesRef = useRef<HTMLDivElement>(null)
 
   const {
     data: messages = [],
@@ -37,7 +37,8 @@ export function ChatPage() {
   }, [queryClient])
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const list = messagesRef.current
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' })
   }, [messages])
 
   const sendMutation = useMutation({
@@ -66,20 +67,20 @@ export function ChatPage() {
       <div>
         <h1 className="page-title flex items-center gap-2">
           <MessageCircle className="h-6 w-6 text-primary" />
-          Chat de la comunidad
+          Chat comunitario
         </h1>
         <p className="page-subtitle mt-1.5">
-          Sala única para todas las miembros. Envía texto, emoticones, stickers o GIFs.
+          Evita compartir datos personales.
         </p>
       </div>
 
-      <div className="flex h-[calc(100vh-12rem)] flex-col overflow-hidden rounded-xl border bg-card lg:h-[calc(100vh-10rem)]">
+      <div className="v3-chat flex h-[calc(100vh-12rem)] flex-col overflow-hidden rounded-xl border bg-card lg:h-[calc(100vh-10rem)]">
         <div className="flex items-center gap-2 border-b px-4 py-3 text-sm text-muted-foreground">
           <Users className="h-4 w-4 shrink-0" />
-          Todas las miembros pueden leer y escribir aquí
+          Todas las integrantes pueden leer y escribir aquí.
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto p-4">
+        <div ref={messagesRef} className="flex-1 space-y-3 overflow-y-auto p-4">
           {isLoading && (
             <>
               <Skeleton className="h-12 w-48 rounded-2xl" />
@@ -101,7 +102,6 @@ export function ChatPage() {
           {messages.map((msg) => (
             <MessageBubble key={msg.id} message={msg} isOwn={msg.sender_id === user?.id} />
           ))}
-          <div ref={bottomRef} />
         </div>
 
         <ChatComposer

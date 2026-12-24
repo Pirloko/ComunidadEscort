@@ -36,7 +36,7 @@ export function ModerationLayout() {
         </p>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto rounded-lg border bg-muted/30 p-1">
+      <nav className="flex flex-wrap gap-1 rounded-xl border bg-muted/30 p-1">
         {TABS.map(({ to, label, icon: Icon, end, countKey }) => (
           <NavLink
             key={to}
@@ -44,7 +44,7 @@ export function ModerationLayout() {
             end={end}
             className={({ isActive }) =>
               cn(
-                'flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                'flex items-center gap-1 rounded-xl px-2 py-2 text-xs sm:text-sm font-medium transition-colors',
                 isActive
                   ? 'bg-card text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground',

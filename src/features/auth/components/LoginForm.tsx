@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2 } from 'lucide-react'
@@ -15,10 +15,7 @@ import { looksLikePhone, normalizePhoneChile } from '@/lib/phone'
 
 export function LoginForm() {
   const navigate = useNavigate()
-  const location = useLocation()
   const [error, setError] = useState<string | null>(null)
-
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname ?? '/feed'
 
   const {
     register,
@@ -60,7 +57,7 @@ export function LoginForm() {
         return
       }
 
-      navigate(from, { replace: true })
+      navigate('/feed', { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al iniciar sesión')
     }

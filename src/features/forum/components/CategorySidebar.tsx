@@ -10,13 +10,13 @@ interface CategorySidebarProps {
 
 export function CategorySidebar({ selected, onSelect, counts }: CategorySidebarProps) {
   return (
-    <div className="space-y-1">
+    <div className="v3-categories">
       <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         Categorías
       </p>
       {POST_CATEGORIES.map(({ value, label, icon }) => (
         <button
-          key={value}
+          key={value} aria-pressed={selected===value}
           type="button"
           onClick={() => onSelect(value)}
           className={cn(

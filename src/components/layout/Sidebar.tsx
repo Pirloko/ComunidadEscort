@@ -101,7 +101,7 @@ export function Sidebar() {
                 <Shield className="h-4 w-4" />
                 Moderación
                 {pendingCount > 0 && (
-                  <span className="ml-auto rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="v3-count ml-auto rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-white">
                     {pendingCount > 9 ? '9+' : pendingCount}
                   </span>
                 )}
@@ -122,7 +122,7 @@ export function Sidebar() {
                 <Settings2 className="h-4 w-4" />
                 Administración
                 {pendingUsersCount > 0 && (
-                  <span className="ml-auto rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="v3-count ml-auto rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-white">
                     {pendingUsersCount > 9 ? '9+' : pendingUsersCount}
                   </span>
                 )}

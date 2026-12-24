@@ -61,7 +61,7 @@ const CARDS = [
 
 export function AdminStatsCards({ stats, isLoading }: AdminStatsCardsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="v3-stats grid grid-cols-2 gap-3 lg:grid-cols-3">
       {CARDS.map(({ key, label, sub, subLabel, icon: Icon, color, href }) => (
         <Link key={key} to={href}>
           <Card className="transition-shadow hover:shadow-md">

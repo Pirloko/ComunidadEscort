@@ -1,11 +1,10 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { Skeleton } from '@/components/ui/skeleton'
 import { canAccessCommunity } from '@/lib/account-access'
 
 export function ProtectedRoute() {
   const { session, isLoading } = useAuth()
-  const location = useLocation()
 
   if (isLoading) {
     return (
@@ -20,7 +19,7 @@ export function ProtectedRoute() {
   }
 
   if (!session) {
-    return <Navigate to="/login" state={{ from: location }} replace />
+    return <Navigate to="/login" replace />
   }
 
   return <Outlet />

@@ -54,21 +54,18 @@ export function ForumPage() {
         <div>
           <h1 className="page-title">Foro comunitario</h1>
           <p className="text-muted-foreground">
-            Publicaciones de todas las ciudades. Comparte experiencias, consejos y aprende junto a
-            otras profesionales.
+            Comparte experiencias y consejos con colegas de todo Chile.
           </p>
         </div>
-        <Link to="/forum/new">
-          <Button variant="accent" className="gap-2">
+        <Button asChild variant="accent" className="gap-2"><Link to="/forum/new">
             <Plus className="h-4 w-4" />
             Nueva publicación
-          </Button>
-        </Link>
+          </Link></Button>
       </div>
 
       <div className="flex flex-col gap-6 lg:flex-row">
         <aside className="w-full shrink-0 lg:w-56">
-          <div className="rounded-xl border bg-card p-2">
+          <div className="lg:rounded-xl lg:border lg:bg-card lg:p-2">
             <CategorySidebar selected={category} onSelect={setCategory} counts={counts} />
           </div>
         </aside>

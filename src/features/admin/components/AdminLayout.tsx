@@ -1,12 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, Users, MapPin, Home, MessageCircle, ImageIcon, Inbox } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
-import { cn } from '@/lib/utils'
-import { adminService } from '@/services/admin.service'
-import { contactService } from '@/services/contact.service'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LockKeyhole, Users, MapPin, Home, MessageCircle, ImageIcon, Inbox } from 'lucide-react'
+import { AdminTasks } from './AdminTasks'
 
 const TABS = [
-  { to: '/admin', label: 'Resumen', icon: LayoutDashboard, end: true },
   { to: '/admin/users', label: 'Usuarios', icon: Users },
   { to: '/admin/cities', label: 'Ciudades', icon: MapPin },
   { to: '/admin/casas', label: 'Casas', icon: Home },
@@ -16,58 +12,52 @@ const TABS = [
 ]
 
 export function AdminLayout() {
-  const { data: pendingUsersCount = 0 } = useQuery({
-    queryKey: ['admin-pending-users-count'],
-    queryFn: () => adminService.getPendingUsersCount(),
-    refetchInterval: 30000,
-  })
-
-  const { data: unreadContactCount = 0 } = useQuery({
-    queryKey: ['admin-contact-unread-count'],
-    queryFn: () => contactService.getUnreadCount(),
-    refetchInterval: 30000,
-  })
-
+  const { pathname } = useLocation()
+  const dashboard = pathname.replace(/\/$/, '') === '/admin'
+  const links = (
+    <nav className="v3-modules" aria-label="Administración">
+      {TABS.map(({ to, label, icon: Icon }) => (
+        <NavLink key={to} to={to}>
+          <Icon />
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  )
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div>
-        <h1 className="page-title">Panel de administración</h1>
-        <p className="text-muted-foreground">
-          Gestiona usuarios, ciudades, casas, publicadores, banners y mensajes de contacto.
-        </p>
-      </div>
-
-      <nav className="flex gap-1 overflow-x-auto rounded-lg border bg-muted/30 p-1">
-        {TABS.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) =>
-              cn(
-                'flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                isActive
-                  ? 'bg-card text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
-              )
-            }
-          >
-            <Icon className="h-4 w-4" />
-            {label}
-            {to === '/admin/users' && pendingUsersCount > 0 && (
-              <span className="rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-white">
-                {pendingUsersCount > 9 ? '9+' : pendingUsersCount}
-              </span>
-            )}
-            {to === '/admin/contacto' && unreadContactCount > 0 && (
-              <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground">
-                {unreadContactCount > 9 ? '9+' : unreadContactCount}
-              </span>
-            )}
+    <div className="mx-auto max-w-5xl space-y-5">
+      {dashboard ? (
+        <>
+          <div>
+            <div className="v3-tag">
+              <LockKeyhole /> Solo administración
+            </div>
+            <h1 className="page-title">Administración</h1>
+            <p className="page-subtitle">Revisa las solicitudes y gestiona la comunidad.</p>
+          </div>
+          <div className="v3-feed">
+            <div>
+              <h2 className="section-title mb-3">Por revisar</h2>
+              <AdminTasks />
+            </div>
+            <div>
+              <h2 className="section-title mb-3">Gestionar</h2>
+              {links}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <NavLink className="text-accent text-sm" to="/admin">
+            ← Administración
           </NavLink>
-        ))}
-      </nav>
-
+          <details key={pathname}>
+            <summary className="cursor-pointer font-semibold py-2">Secciones del panel</summary>
+            <AdminTasks />
+            <div className="mt-3">{links}</div>
+          </details>
+        </>
+      )}
       <Outlet />
     </div>
   )

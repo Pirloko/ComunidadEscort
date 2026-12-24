@@ -89,11 +89,10 @@ export function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-lg space-y-6 pb-4">
-      <Card>
-        <CardContent className="pt-8">
+      <Card className="v3-hero"><CardContent className="p-0">
           <div className="flex flex-col items-center text-center">
             <Avatar src={profile.avatar_url} alias={profile.alias} size="xl" />
-            <h1 className="page-title mt-4">@{profile.alias}</h1>
+            <h1 className="page-title mt-4">@{profile.alias}</h1>{isOwnProfile && ownProfile?.role==="admin" && <div className="v3-tag mt-3">Administración</div>}
 
             <div className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
               <Calendar className="h-4 w-4" />
@@ -112,12 +111,8 @@ export function ProfilePage() {
 
             {isOwnProfile && (
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link to="/profile/edit">
-                  <Button variant="outline">Editar perfil</Button>
-                </Link>
-                <Link to="/settings">
-                  <Button variant="ghost">Configuración</Button>
-                </Link>
+                <Button asChild variant="accent"><Link to="/profile/edit">Editar perfil</Link></Button>
+                <Button asChild variant="outline"><Link to="/settings">Configuración</Link></Button>
               </div>
             )}
           </div>

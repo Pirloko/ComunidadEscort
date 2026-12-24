@@ -68,11 +68,11 @@ export function AlertsPage() {
       <div>
         <h1 className="page-title">Reportes de clientes</h1>
         <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-          Consulta funas y recomendaciones verificadas. Busca por celular para ver cuántos
-          reportes tiene un cliente antes de atenderlo.
+          Busca por celular para consultar alertas y recomendaciones revisadas por el equipo.
         </p>
       </div>
 
+      <Button asChild variant="accent"><Link to="/alerts/new">Reportar o recomendar un cliente</Link></Button>
       {myPending.length > 0 && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
           <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
@@ -87,7 +87,7 @@ export function AlertsPage() {
       <div className="flex flex-col gap-3 rounded-xl border bg-card p-3">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Filter className="h-4 w-4" />
-          Filtros
+          Buscar por celular
         </div>
 
         <label className="relative block">
@@ -161,7 +161,7 @@ export function AlertsPage() {
           title={phoneSearchActive ? 'Sin reportes para ese número' : 'Sin reportes aprobados'}
           description={
             phoneSearchActive
-              ? 'No hay funas ni recomendaciones verificadas con ese celular.'
+              ? 'No hay coincidencias verificadas. La ausencia de reportes no garantiza seguridad.'
               : filterCityId === 'all'
                 ? 'No hay funas ni recomendaciones verificadas todavía.'
                 : 'No hay reportes verificados en esta ciudad. Prueba “Todas las ciudades”.'

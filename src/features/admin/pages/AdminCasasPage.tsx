@@ -132,7 +132,7 @@ export function AdminCasasPage() {
               </option>
             ))}
           </select>
-          <div className="flex gap-1 rounded-lg border bg-muted/30 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border bg-muted/30 p-1 sm:flex sm:flex-wrap">
             {(
               [
                 ['all', 'Todas'],
@@ -146,7 +146,7 @@ export function AdminCasasPage() {
                 type="button"
                 size="sm"
                 variant="ghost"
-                className={cn(status === value && 'bg-card shadow-sm')}
+                aria-pressed={status === value} className={cn("px-1 text-xs sm:px-3",status === value && 'bg-card shadow-sm')}
                 onClick={() => {
                   setStatus(value)
                   setPage(1)

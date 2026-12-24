@@ -1,5 +1,5 @@
-import { lazy, Suspense, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useLayoutEffect, lazy, Suspense, type ReactNode } from 'react'
+import { useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { ProtectedRoute, GuestRoute } from '@/components/shared/ProtectedRoute'
 import { ActiveAccountRoute, PendingAccountRoute } from '@/components/shared/AccountStatusGate'
@@ -212,6 +212,29 @@ const AnunciosGuidePage = lazy(() =>
 )
 
 export function AppRouter() {
+  const { key, hash } = useLocation()
+
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => {
+      window.history.scrollRestoration = previous
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    // Explicit anchors such as /home#habitaciones target their own section.
+    if (hash && hash !== '#inicio') {
+      const section = document.getElementById(hash.slice(1))
+      if (section) {
+        section.scrollIntoView({ block: 'start', behavior: 'instant' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    document.querySelector('main.content-shell')?.scrollTo({ top: 0, behavior: 'instant' })
+  }, [key, hash])
+
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />

@@ -48,6 +48,11 @@ export function HomePage() {
     typeof window === 'undefined' ? '#inicio' : window.location.hash || '#inicio',
   )
   useEffect(() => {
+    // React mounts the directory after the browser has processed the initial fragment.
+    const target = window.location.hash.slice(1)
+    if (['inicio', 'habitaciones', 'destacadas', 'seguridad', 'guias'].includes(target)) {
+      document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
     const update = () => setActiveSection(window.location.hash || '#inicio')
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)

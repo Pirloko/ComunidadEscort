@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Link } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -7,7 +8,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { AvatarUpload } from '@/features/profile/components/AvatarUpload'
-import { editProfileSchema, type EditProfileFormData } from '@/features/profile/schemas/profile.schema'
+import {
+  editProfileSchema,
+  type EditProfileFormData,
+} from '@/features/profile/schemas/profile.schema'
 import { cityService } from '@/services/city.service'
 import { profileService } from '@/services/profile.service'
 import type { Profile } from '@/types/database'
@@ -23,6 +27,7 @@ export function ProfileEditForm({ profile, onSuccess }: ProfileEditFormProps) {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<EditProfileFormData>({
@@ -33,6 +38,7 @@ export function ProfileEditForm({ profile, onSuccess }: ProfileEditFormProps) {
     },
   })
 
+  const description = useWatch({ control, name: 'description' })
   const onSubmit = async (data: EditProfileFormData) => {
     setError(null)
 
@@ -77,13 +83,22 @@ export function ProfileEditForm({ profile, onSuccess }: ProfileEditFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="description">Descripción (opcional)</Label>
+        <div className="flex justify-between gap-2">
+          <Label htmlFor="description">Descripción (opcional)</Label>
+          <small>{description?.length ?? 0}/500</small>
+        </div>
         <Textarea
           id="description"
           placeholder="Cuéntanos un poco sobre ti..."
           rows={4}
+          maxLength={500}
           {...register('description')}
         />
+        <p className="text-xs text-muted-foreground">
+          {profile.privacy_settings.show_description
+            ? 'Visible para la comunidad'
+            : 'Descripción oculta para otras integrantes'}
+        </p>
         {errors.description && (
           <p className="text-sm text-destructive">{errors.description.message}</p>
         )}
@@ -93,6 +108,9 @@ export function ProfileEditForm({ profile, onSuccess }: ProfileEditFormProps) {
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
         Guardar cambios
       </Button>
+      <Link className="block text-center text-accent py-2" to={`/profile/${profile.alias}`}>
+        Cancelar
+      </Link>
     </form>
   )
 }

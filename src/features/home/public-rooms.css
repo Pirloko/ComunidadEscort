@@ -1,0 +1,179 @@
+.public-rooms .ce-main {
+  gap: 18px;
+  padding-bottom: 110px;
+  max-width: 1130px;
+}
+.public-rooms .habitacion-back-link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: #e5c5e5;
+  font-size: 14px;
+  box-shadow: none;
+}
+.public-rooms .cityhead {
+  background: radial-gradient(ellipse at top right, #502145, transparent 76%), #22192e;
+  padding: 21px;
+  border: 1px solid #593452;
+  border-radius: 22px;
+}
+.public-rooms h1,
+.public-rooms .home-display {
+  font-family: inherit;
+  letter-spacing: -0.035em;
+  animation: none;
+}
+.public-rooms h1 {
+  font-size: clamp(26px, 4vw, 39px);
+  line-height: 1.12;
+  font-weight: 780;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.public-rooms .cityhead h1 span {
+  color: #ff87c9;
+  background: linear-gradient(100deg, #ff7fc1, #c3a1ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.public-rooms .summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  color: #ded4e6;
+  margin-top: 17px;
+}
+.public-rooms .summary a {
+  color: #ff9bda;
+  font-weight: 650;
+}
+.public-rooms .rooms {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.public-rooms .rooms > p,
+.public-rooms .rooms > nav {
+  grid-column: 1/-1;
+}
+
+.public-rooms article,
+.public-rooms .habitacion-detail-card {
+  background: #1c1728;
+  border: 1px solid #41304c;
+  border-radius: 22px;
+  box-shadow: 0 12px 34px #09061044;
+  animation: none;
+  min-width: 0;
+}
+.public-rooms article {
+  display: flex;
+  flex-direction: column;
+}
+.public-rooms article > div:last-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.public-rooms article > div:last-child > div:last-child {
+  margin-top: auto;
+}
+.public-rooms article .home-display {
+  font-size: 20px;
+  font-weight: 720;
+}
+.public-rooms .habitacion-cta-secondary {
+  background: linear-gradient(110deg, #cb176e, #9034cf);
+  color: white;
+  border: none;
+}
+.public-rooms .habitacion-cta-primary {
+  background: linear-gradient(120deg, #066347, #078459);
+  box-shadow: none;
+}
+.public-rooms .habitacion-recibe-badge,
+.public-rooms .habitacion-city-pill {
+  background: #3a203d;
+  border-color: #753863;
+  color: #ffc3e4;
+}
+.public-rooms .habitacion-section-label,
+.public-rooms .habitacion-city-pill svg,
+.public-rooms .habitacion-recibe-badge-label {
+  color: #ff89ce;
+}
+.public-rooms .habitacion-attrs-panel,
+.public-rooms .habitacion-gallery-frame {
+  border-color: #42314e;
+  background: #14101e;
+}
+.public-rooms .room-description {
+  color: #e2dce9;
+  line-height: 1.7;
+}
+.public-rooms.room .ce-main {
+  max-width: 760px;
+}
+
+.public-rooms.room .habitacion-detail-card {
+  padding: 0;
+  gap: 0;
+}
+.public-rooms .habitacion-gallery-thumb-active {
+  outline-color: #ff70bf;
+}
+.public-rooms .ce-safety {
+  margin-top: 5px;
+}
+@media (min-width: 900px) {
+  .public-rooms.room .ce-main {
+    max-width: 1120px;
+  }
+  .public-rooms.room .habitacion-detail-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+    overflow: visible;
+  }
+  .public-rooms .habitacion-gallery-frame {
+    position: sticky;
+    top: 94px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .public-rooms.city .ce-ad {
+    max-width: 640px;
+  }
+  .public-rooms .ce-safety {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+}
+.public-rooms .room-description-title,
+.public-rooms .home-display,
+.public-rooms h1 {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+}
+.public-rooms.room h1 {
+  font-size: clamp(21px, 4vw, 30px);
+  letter-spacing: -0.04em;
+}
+.public-rooms .habitacion-back-link {
+  justify-self: start;
+}
+.public-rooms .ce-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.public-rooms article,
+.public-rooms h1,
+.public-rooms .room-description {
+  overflow-wrap: anywhere;
+}
