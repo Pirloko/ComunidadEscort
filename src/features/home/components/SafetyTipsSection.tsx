@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { rentalGuide } from '@/lib/rental-guide'
 import { ShieldAlert } from 'lucide-react'
 import {
   CONSEJOS_ARRENDADORES,
@@ -20,6 +22,9 @@ export function SafetyTipsSection() {
             quién entra al inmueble es responsabilidad del dueño. Pide referencias e
             información completa antes de confirmar.
           </p>
+          <Link to={rentalGuide.path} className="mt-3 inline-block text-sm font-semibold text-pink-300 underline underline-offset-4">
+            Cómo comparar precios, abonos y servicios antes de reservar
+          </Link>
         </div>
       </div>
 

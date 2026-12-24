@@ -31,7 +31,7 @@ export function parseLegacyEscortCityPath(
 export const HOME_SEO = {
   title: 'Habitaciones para escort y piezas escort en Chile | Comunidadescort',
   description:
-    'Habitaciones para escort y piezas para escort en todo Chile. Busca por ciudad, contacta directo y cotiza hospedaje. Cobertura nacional en Comunidadescort.cl.',
+    'Busca habitaciones para escort en Chile por ciudad. Compara fotos, servicios y requisitos de reserva y consulta precios directamente con cada alojamiento.',
   path: '/home',
 } as const
 
@@ -40,7 +40,7 @@ export function citySeoTitle(cityName: string): string {
 }
 
 export function citySeoDescription(cityName: string): string {
-  return `Habitaciones para escort y piezas para escort en ${cityName}, Chile. Publicaciones activas en esta ciudad, contacto directo y opciones verificadas. También puedes ver el listado nacional.`
+  return `Compara habitaciones y piezas para escort en ${cityName}. Revisa fotos, servicios y condiciones de reserva antes de consultar precios con el alojamiento.`
 }
 
 export function citySeoH1(cityName: string): string {
@@ -48,10 +48,7 @@ export function citySeoH1(cityName: string): string {
 }
 
 export function citySeoIntro(cityName: string, count: number): string {
-  const n =
-    count === 1
-      ? '1 publicación activa'
-      : `${count} publicaciones activas`
+  const n = count === 1 ? '1 publicación activa' : `${count} publicaciones activas`
   return `Listado de habitaciones para escort y piezas para escort en ${cityName}. ${n} en esta ciudad. Si buscas en otras regiones de Chile, vuelve al directorio nacional.`
 }
 
@@ -113,8 +110,7 @@ export type DocumentMetaOptions = {
 
 export function setDocumentMeta(opts: DocumentMetaOptions) {
   const path =
-    opts.path ??
-    (typeof window !== 'undefined' ? window.location.pathname : HOME_SEO.path)
+    opts.path ?? (typeof window !== 'undefined' ? window.location.pathname : HOME_SEO.path)
   const canonicalUrl = `${APP_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
   const image = opts.image ?? DEFAULT_OG_IMAGE
 
@@ -177,7 +173,7 @@ export function buildHomeJsonLd(cityNames: string[]): object {
           mentions: cityNames.slice(0, 20).map((name) => ({
             '@type': 'Place',
             name,
-            addressCountry: 'CL',
+            address: { '@type': 'PostalAddress', addressCountry: 'CL' },
           })),
         }
       : {}),
@@ -200,8 +196,56 @@ export function buildCityJsonLd(cityName: string, citySlug: string, count: numbe
     about: {
       '@type': 'Place',
       name: cityName,
-      addressCountry: 'CL',
+      address: { '@type': 'PostalAddress', addressCountry: 'CL' },
     },
-    numberOfItems: count,
+    mainEntity: { '@type': 'ItemList', numberOfItems: count },
+  }
+}
+
+type PublicRoom = {
+  id: string
+  name: string
+  tiene_wifi?: boolean | null
+  tiene_bano_privado?: boolean | null
+  pide_reserva?: boolean | null
+  acepta_parejas?: boolean | null
+}
+
+export function roomSeo(room: PublicRoom, city?: { name: string; slug: string } | null) {
+  const path = '/home/habitaciones/' + room.id
+  const where = city ? ' en ' + city.name : ' en Chile'
+  const features = [
+    room.tiene_wifi && 'wifi',
+    room.tiene_bano_privado && 'baño privado',
+    room.acepta_parejas && 'acepta parejas',
+    room.pide_reserva && 'requiere reserva',
+  ]
+    .filter(Boolean)
+    .join(', ')
+  const title = room.name.trim() + ' — habitación para escort' + where + ' | Comunidadescort'
+  const description =
+    room.name.trim() +
+    where +
+    (features ? ' · ' + features : '') +
+    '. Consulta las condiciones del hospedaje y contacta directamente para confirmar precio y disponibilidad.'
+  const crumbs = [
+    ['Habitaciones en Chile', '/home'],
+    ...(city ? [[city.name, habitacionesEscortCityPath(city.slug)]] : []),
+    [room.name, path],
+  ]
+  return {
+    title,
+    description,
+    path,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, url], index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: APP_ORIGIN + url,
+      })),
+    },
   }
 }

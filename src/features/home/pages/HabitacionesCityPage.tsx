@@ -25,7 +25,11 @@ export function HabitacionesCityPage() {
   const { citySlug } = useParams<{ citySlug: string }>()
   const [pageByCity, setPageByCity] = useState<Record<string, number>>({})
 
-  const { data: citiesWithRooms = [], isLoading: loadingCities } = useQuery({
+  const {
+    data: citiesWithRooms = [],
+    isLoading: loadingCities,
+    isError: cityError,
+  } = useQuery({
     queryKey: ['public-habitacion-cities'],
     queryFn: () => resourceService.getPublicHabitacionCities(),
   })
@@ -61,14 +65,22 @@ export function HabitacionesCityPage() {
   })
 
   useEffect(() => {
-    if (!city) return
+    if (!city) {
+      if (!loadingCities && !cityError)
+        setDocumentMeta({
+          title: 'Ciudad sin habitaciones disponibles | Comunidadescort',
+          description: 'Consulta otras ciudades con publicaciones activas.',
+          noindex: true,
+        })
+      return
+    }
     setDocumentMeta({
       title: citySeoTitle(city.name),
       description: citySeoDescription(city.name),
       path: habitacionesEscortCityPath(city.slug),
       jsonLd: buildCityJsonLd(city.name, city.slug, city.count),
     })
-  }, [city])
+  }, [city, loadingCities, cityError, citySlug])
 
   const goToPage = (next: number) => {
     setPage(next)
@@ -211,6 +223,12 @@ export function HabitacionesCityPage() {
         )}
       </section>
 
+      <Link
+        to="/guia/arriendo-de-habitaciones-en-chile"
+        className="text-sm font-semibold text-pink-300 underline underline-offset-4"
+      >
+        Cómo comparar precios y condiciones de arriendo
+      </Link>
       {!loadingCities && citiesWithRooms.length > 1 && (
         <nav aria-label="Otras ciudades" className="space-y-2 pt-2">
           <p className="text-xs font-medium text-muted-foreground">Otras ciudades</p>

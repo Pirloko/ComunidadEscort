@@ -14,7 +14,7 @@ export function PublicRoomsLayout({
   variant,
   children,
 }: {
-  variant: 'city' | 'room'
+  variant: 'city' | 'room' | 'guide'
   children: ReactNode
 }) {
   const { session, profile } = useAuth()

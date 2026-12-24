@@ -64,6 +64,21 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+[[redirects]]
+  from = "/piezas-escort/:slug"
+  to = "/habitaciones-escort/:slug"
+  status = 301
+
+[[redirects]]
+  from = "/alcoba-escort/:slug"
+  to = "/habitaciones-escort/:slug"
+  status = 301
+
+[[redirects]]
+  from = "/alcobas-escort/:slug"
+  to = "/habitaciones-escort/:slug"
+  status = 301
+
 # React Router (SPA): rutas sin HTML estático → index.html
 # Las rutas SEO prerenderizadas viven en dist/<ruta>/index.html y tienen prioridad.
 [[redirects]]

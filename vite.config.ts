@@ -49,7 +49,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         // No interceptar rutas con HTML SEO estático (prerender post-build)
         navigateFallbackDenylist: [
-          /^\/home$/,
+          /^\/home(\/|$)/,
+          /^\/guia\//,
           /^\/habitaciones-escort\//,
           /^\/guia-publicaciones-/,
           /^\/robots\.txt$/,

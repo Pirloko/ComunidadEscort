@@ -182,6 +182,7 @@ const ChangePasswordRequiredPage = lazy(() =>
     default: m.ChangePasswordRequiredPage,
   })),
 )
+const RentalGuidePage = lazy(() => import('@/features/home/pages/RentalGuidePage').then(m => ({ default: m.RentalGuidePage })))
 const HomePage = lazy(() =>
   import('@/features/home/pages/HomePage').then((m) => ({ default: m.HomePage })),
 )
@@ -238,6 +239,7 @@ export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />
+      <Route path="/guia/arriendo-de-habitaciones-en-chile" element={<S><RentalGuidePage /></S>} />
       <Route path="/home" element={<S><HomePage /></S>} />
       <Route
         path="/home/habitaciones/:habitacionId"

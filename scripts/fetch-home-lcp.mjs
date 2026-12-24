@@ -2,20 +2,15 @@
  * Obtiene la imagen LCP del home (primer banner activo) para prerender post-build.
  * Usa PostgREST vía fetch (sin @supabase/supabase-js) para evitar WebSocket en Node 20.
  */
-import dotenv from 'dotenv'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-
-dotenv.config({ path: path.resolve(__dirname, '../.env') })
+import { loadEnv } from 'vite'
 
 /**
  * @returns {Promise<{ imageUrl: string, title: string } | null>}
  */
 export async function fetchHomeLcp() {
-  const url = process.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-  const key = process.env.VITE_SUPABASE_ANON_KEY
+  const env = loadEnv('production', process.cwd(), 'VITE_')
+  const url = env.VITE_SUPABASE_URL?.replace(/\/$/, '')
+  const key = env.VITE_SUPABASE_ANON_KEY
   if (!url || !key) {
     console.warn('[fetch-home-lcp] Sin VITE_SUPABASE_URL / ANON_KEY — omitiendo LCP dinámico.')
     return null
@@ -32,7 +27,7 @@ export async function fetchHomeLcp() {
     const res = await fetch(endpoint, {
       headers: {
         apikey: key,
-        Authorization: `Bearer ${key}`,
+        ...(!key.startsWith('sb_publishable_') && { Authorization: `Bearer ${key}` }),
         Accept: 'application/json',
       },
     })

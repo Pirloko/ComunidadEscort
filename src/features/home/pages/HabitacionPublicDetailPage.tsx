@@ -17,7 +17,7 @@ import {
   whatsappUrl,
 } from '@/lib/habitaciones'
 import { resourceService } from '@/services/resource.service'
-import { habitacionesEscortCityPath, setDocumentMeta } from '@/lib/seo-habitaciones'
+import { habitacionesEscortCityPath, roomSeo, setDocumentMeta } from '@/lib/seo-habitaciones'
 
 export function HabitacionPublicDetailPage() {
   const { habitacionId } = useParams<{ habitacionId: string }>()
@@ -34,20 +34,14 @@ export function HabitacionPublicDetailPage() {
   })
 
   useEffect(() => {
-    if (!habitacion) return
-    const cityName = habitacion.city?.name
-    const title = cityName
-      ? `${habitacion.name} — habitación para escort en ${cityName} | Comunidadescort`
-      : `${habitacion.name} — habitación para escort | Comunidadescort`
-    const description = cityName
-      ? `${habitacion.name}: habitación o pieza para escort en ${cityName}, Chile. Contacto directo y detalles en Comunidadescort.`
-      : `${habitacion.name}: habitación o pieza para escort en Chile. Contacto directo en Comunidadescort.`
-    setDocumentMeta({
-      title,
-      description,
-      path: `/home/habitaciones/${habitacion.id}`,
-    })
-  }, [habitacion])
+    if (habitacion) setDocumentMeta(roomSeo(habitacion, habitacion.city))
+    else if (!isLoading && !isError)
+      setDocumentMeta({
+        title: 'Habitación no disponible | Comunidadescort',
+        description: 'Esta publicación ya no está disponible.',
+        noindex: true,
+      })
+  }, [habitacion, isLoading, isError])
 
   if (isLoading) {
     return (
