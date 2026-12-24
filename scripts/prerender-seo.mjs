@@ -108,7 +108,7 @@ function applyPage(template, page, homeLcp) {
   html = replaceOrInsertMetaName(html, 'twitter:description', page.description)
   html = upsertJsonLd(html, page.jsonLd ?? null)
 
-  if (page.path === '/home' && homeLcp) {
+  if (page.path === '/home/' && homeLcp) {
     html = injectHomeLcp(html, homeLcp, page.bodyHtml)
   } else {
     html = injectRootBody(html, page.bodyHtml)

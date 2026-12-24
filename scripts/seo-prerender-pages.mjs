@@ -19,7 +19,7 @@ function esc(text) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 }
-const link = (path, name) => `<a href="${esc(path)}">${esc(name)}</a>`
+const link = (path, name) => `<a href="${esc(path.startsWith('/') ? seo.canonicalPath(path) : path)}">${esc(name)}</a>`
 const list = (items) => '<ul>' + items.map((item) => '<li>' + item + '</li>').join('') + '</ul>'
 const heading = (text) => '<h1>' + esc(text) + '</h1>'
 const home = link('/home', 'Habitaciones en Chile')
@@ -83,7 +83,7 @@ export function buildSeoPages(cities) {
       ${list(guides.filter((x) => x !== g).map((x) => link('/' + x.path, x.name)))}</main>`,
     })
   }
-  return pages
+  return pages.map(page => ({ ...page, path: seo.canonicalPath(page.path) }))
 }
 
 export function sitemap(pages) {

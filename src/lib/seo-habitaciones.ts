@@ -3,6 +3,12 @@
 const APP_ORIGIN = 'https://comunidadescort.cl'
 const DEFAULT_OG_IMAGE = `${APP_ORIGIN}/logo-icon.png`
 
+// Netlify serves prerendered directory indexes with a trailing slash.
+export function canonicalPath(path: string) {
+  const [route, fragment] = path.split('#')
+  return '/' + route.replace(/^\/+|\/+$/g, '') + '/' + (fragment ? '#' + fragment : '')
+}
+
 export function habitacionesEscortCityPath(citySlug: string): string {
   return `/habitaciones-escort/${citySlug}`
 }
@@ -111,7 +117,7 @@ export type DocumentMetaOptions = {
 export function setDocumentMeta(opts: DocumentMetaOptions) {
   const path =
     opts.path ?? (typeof window !== 'undefined' ? window.location.pathname : HOME_SEO.path)
-  const canonicalUrl = `${APP_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
+  const canonicalUrl = APP_ORIGIN + canonicalPath(path)
   const image = opts.image ?? DEFAULT_OG_IMAGE
 
   document.title = opts.title
@@ -152,7 +158,7 @@ export function buildFaqPageJsonLd(
         text: f.answer,
       },
     })),
-    url: pageUrl,
+    url: pageUrl.endsWith('/') ? pageUrl : pageUrl + '/',
   }
 }
 
@@ -161,7 +167,7 @@ export function buildHomeJsonLd(cityNames: string[]): object {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Comunidadescort.cl',
-    url: `${APP_ORIGIN}/home`,
+    url: `${APP_ORIGIN}/home/`,
     description: HOME_SEO.description,
     inLanguage: 'es-CL',
     about: {
@@ -186,12 +192,12 @@ export function buildCityJsonLd(cityName: string, citySlug: string, count: numbe
     '@type': 'CollectionPage',
     name: citySeoH1(cityName),
     description: citySeoDescription(cityName),
-    url: `${APP_ORIGIN}${habitacionesEscortCityPath(citySlug)}`,
+    url: `${APP_ORIGIN}${habitacionesEscortCityPath(citySlug)}/`,
     inLanguage: 'es-CL',
     isPartOf: {
       '@type': 'WebSite',
       name: 'Comunidadescort.cl',
-      url: `${APP_ORIGIN}/home`,
+      url: `${APP_ORIGIN}/home/`,
     },
     about: {
       '@type': 'Place',
@@ -244,7 +250,7 @@ export function roomSeo(room: PublicRoom, city?: { name: string; slug: string } 
         '@type': 'ListItem',
         position: index + 1,
         name,
-        item: APP_ORIGIN + url,
+        item: APP_ORIGIN + canonicalPath(url),
       })),
     },
   }

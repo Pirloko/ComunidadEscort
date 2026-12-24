@@ -8,12 +8,12 @@ const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]))
 const paths = new Set(urls.map((url) => url.pathname))
 const linked = new Set()
-assert(paths.has('/home') && paths.size === urls.length, 'Sitemap vacío o duplicado')
+assert(paths.has('/home/') && paths.size === urls.length, 'Sitemap vacío o duplicado')
 for (const url of urls) {
   assert.equal(url.origin, 'https://comunidadescort.cl')
   assert.match(
     url.pathname,
-    /^\/(?:home(?:\/habitaciones\/[a-f0-9-]{36})?|habitaciones-escort\/[a-z0-9-]+|guia-publicaciones-[a-z0-9-]+|guia\/arriendo-de-habitaciones-en-chile)$/,
+    /^\/(?:home(?:\/habitaciones\/[a-f0-9-]{36})?|habitaciones-escort\/[a-z0-9-]+|guia-publicaciones-[a-z0-9-]+|guia\/arriendo-de-habitaciones-en-chile)\/$/,
   )
   const html = readFileSync(join(dist, url.pathname, 'index.html'), 'utf8')
   assert.equal(html.match(/<h1>/g)?.length, 1, url.href)

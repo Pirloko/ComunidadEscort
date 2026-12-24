@@ -24,7 +24,7 @@
 # Canónica: / → /home (evita duplicar la home nacional en GSC)
 [[redirects]]
   from = "/"
-  to = "/home"
+  to = "/home/"
   status = 301
 
 # Cache agresivo para assets hasheados de Vite
@@ -66,17 +66,17 @@
 
 [[redirects]]
   from = "/piezas-escort/:slug"
-  to = "/habitaciones-escort/:slug"
+  to = "/habitaciones-escort/:slug/"
   status = 301
 
 [[redirects]]
   from = "/alcoba-escort/:slug"
-  to = "/habitaciones-escort/:slug"
+  to = "/habitaciones-escort/:slug/"
   status = 301
 
 [[redirects]]
   from = "/alcobas-escort/:slug"
-  to = "/habitaciones-escort/:slug"
+  to = "/habitaciones-escort/:slug/"
   status = 301
 
 # React Router (SPA): rutas sin HTML estático → index.html
