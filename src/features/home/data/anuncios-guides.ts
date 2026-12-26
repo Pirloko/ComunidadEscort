@@ -20,6 +20,7 @@ export type AnunciosGuide = {
   listadoImages: { src: string; alt: string }[]
   faqs: AnunciosGuideFaq[]
   /** false = chip visible pero página “próximamente” */
+  comparison?: { title: string; text: string; label: string; url: string }
   ready: boolean
 }
 
@@ -40,6 +41,12 @@ export const ANUNCIOS_GUIDES: AnunciosGuide[] = [
         alt: 'Ejemplos de publicaciones TOP, Destacado e Historias en el listado de Chimbis',
       },
     ],
+    comparison: {
+      title: '¿Qué zona corresponde a tu aviso?',
+      text: 'Antes de comparar dos planes, elige la zona donde aparecerá el aviso. Si cambias de Santiago a otra ciudad, comprueba de nuevo los días disponibles y las subidas incluidas.',
+      label: 'Comparar valores de Chimbis por zona',
+      url: 'https://publicacionesescort.cl/chimbis-valores',
+    },
     ready: true,
     faqs: [
       {
@@ -80,6 +87,12 @@ export const ANUNCIOS_GUIDES: AnunciosGuide[] = [
         alt: 'Ejemplos de publicaciones TOP, Súper Top y Top All in One en el listado de Skokka',
       },
     ],
+    comparison: {
+      title: '¿Cómo comparar dos franjas horarias?',
+      text: 'Anota cuántas subidas incluye cada opción y en qué horario se reparten. Si necesitas una franja diurna y otra de madrugada, revisa ambas por separado y confirma el total del conjunto.',
+      label: 'Consultar las tarifas diurnas y de madrugada de Skokka',
+      url: 'https://publicacionesescort.cl/skokka-valores',
+    },
     ready: true,
     faqs: [
       {
@@ -133,6 +146,12 @@ export const ANUNCIOS_GUIDES: AnunciosGuide[] = [
         alt: 'Ejemplos de publicaciones TOP y Galería en el listado de Locanto',
       },
     ],
+    comparison: {
+      title: '¿Dónde se verá tu aviso?',
+      text: 'Al comparar una semana de publicación, distingue la posición en el listado de la presencia en la galería. Si eliges la opción combinada, comprueba el precio del paquete antes de sumar los dos planes por separado.',
+      label: 'Ver los planes semanales de Locanto',
+      url: 'https://publicacionesescort.cl/locanto-valores',
+    },
     ready: true,
     faqs: [
       {
@@ -174,6 +193,12 @@ export const ANUNCIOS_GUIDES: AnunciosGuide[] = [
         alt: 'Ejemplo de publicación Super Turbo en el listado de SimpleEscorts',
       },
     ],
+    comparison: {
+      title: '¿Te convienen las cuatro franjas?',
+      text: 'Marca primero los horarios en que podrás responder. Compara el total de esas franjas con el paquete completo para la misma cantidad de días. Así sabrás cuánto pagarías por los horarios adicionales.',
+      label: 'Comparar franjas y paquete completo en SimpleEscorts',
+      url: 'https://publicacionesescort.cl/simpleescort-valores',
+    },
     ready: true,
     faqs: [
       {
@@ -228,6 +253,12 @@ export const ANUNCIOS_GUIDES: AnunciosGuide[] = [
         alt: 'Publicación GOLD en el listado de Escorcitas',
       },
     ],
+    comparison: {
+      title: '¿Qué material tienes preparado?',
+      text: 'Haz una lista de las fotos y videos que quieres publicar. Elige la categoría que admita ese material y compara su costo con el siguiente nivel durante los mismos días. La rotación se realiza dentro de cada categoría.',
+      label: 'Revisar valores de TOP, Premium y Gold en Escorcitas',
+      url: 'https://publicacionesescort.cl/escorcitas-valores',
+    },
     ready: true,
     faqs: [
       {
