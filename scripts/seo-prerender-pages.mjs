@@ -79,6 +79,8 @@ export function buildSeoPages(cities) {
       jsonLd: seo.buildFaqPageJsonLd(ORIGIN + path, g.faqs),
       bodyHtml: `<main>${home}${heading(g.title)}<p>${esc(g.intro)}</p>
       <h2>Preguntas frecuentes</h2>${g.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}
+      ${g.comparison ? `<section><h2>${esc(g.comparison.title)}</h2><p>${esc(g.comparison.text)}</p>
+      <p>${link(g.comparison.url, g.comparison.label)} en Publicaciones Escort Chile, nuestra agencia asociada.</p></section>` : ''}
       ${link(g.siteUrl, 'Sitio oficial de ' + g.name)}
       ${list(guides.filter((x) => x !== g).map((x) => link('/' + x.path, x.name)))}</main>`,
     })

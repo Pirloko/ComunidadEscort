@@ -107,6 +107,19 @@ export function AnunciosGuidePage() {
           </a>
         </Button>
 
+        {guide.ready && guide.comparison && (
+          <section className="space-y-3 rounded-2xl border border-white/10 bg-card/70 p-5">
+            <h2 className="home-display text-xl font-semibold">{guide.comparison.title}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{guide.comparison.text}</p>
+            <p className="text-sm">
+              <a className="font-semibold underline underline-offset-4" href={guide.comparison.url}>
+                {guide.comparison.label}
+              </a>{' '}
+              en Publicaciones Escort Chile, nuestra agencia asociada.
+            </p>
+          </section>
+        )}
+
         {guide.ready && guide.faqs.length > 0 && (
           <section className="space-y-4" aria-labelledby="faq-title">
             <h2
